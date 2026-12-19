@@ -1,0 +1,700 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CPFootball | World Football</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+header {
+    background: #111;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #b89535;
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #d6ad42;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #d6ad42;
+}
+
+.hero {
+    padding: 55px 7%;
+    background: linear-gradient(120deg, #171717, #080808);
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.gold {
+    color: #d6ad42;
+}
+
+.hero p {
+    color: #bbb;
+    line-height: 1.7;
+}
+
+.container {
+    padding: 35px 7%;
+}
+
+.section-title {
+    font-size: 23px;
+    margin-bottom: 20px;
+    border-left: 4px solid #d6ad42;
+    padding-left: 12px;
+}
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.card {
+    background: #171717;
+    border: 1px solid #292929;
+    border-radius: 9px;
+    overflow: hidden;
+}
+
+.card-content {
+    padding: 18px;
+}
+
+.card h3 {
+    margin: 10px 0;
+}
+
+.card p {
+    color: #aaa;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.category {
+    color: #d6ad42;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.score-box {
+    background: #171717;
+    padding: 20px;
+    border-radius: 9px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border: 1px solid #292929;
+}
+
+.score {
+    color: #d6ad42;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.tag {
+    color: #e2bd55;
+    font-size: 12px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #171717;
+}
+
+th, td {
+    padding: 14px;
+    text-align: left;
+    border-bottom: 1px solid #333;
+}
+
+th {
+    color: #d6ad42;
+}
+
+footer {
+    text-align: center;
+    padding: 30px;
+    background: #111;
+    color: #aaa;
+    margin-top: 30px;
+}
+
+button {
+    background: #d6ad42;
+    border: none;
+    padding: 12px 20px;
+    margin-top: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+}
+
+@media(max-width: 650px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        margin: 0;
+    }
+
+    .hero h1 {
+        font-size: 29px;
+    }
+
+    .score-box {
+        font-size: 13px;
+        gap: 10px;
+    }
+}
+#competitions {
+    padding: 25px;
+    background: #101010;
+    color: #d4af37;
+}
+
+#competitions h2 {
+    color: #d4af37;
+    margin-bottom: 20px;
+    font-size: 22px;
+}
+
+.competition-item {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 15px;
+    margin-bottom: 10px;
+    background: #1c1c1c;
+    border: 1px solid #8b7025;
+    border-radius: 8px;
+    color: white;
+}
+
+.competition-item small {
+    margin-left: auto;
+    color: #d4af37;
+}
+</style>
+</head>
+
+<body>
+<section id="competitions">
+    <h2>WORLD FOOTBALL COMPETITIONS</h2>
+    <div id="competition-list">
+        Loading competitions...
+    </div>
+</section>
+<section id="matches">
+    <h2>FOOTBALL FIXTURES & RESULTS</h2>
+    <div id="match-list">
+        Select a competition to view matches.
+    </div>
+</section>
+<header>
+    <div class="logo">CP<span class="gold">FOOTBALL</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#news">News</a>
+        <a href="#scores">Scores</a>
+        <a href="#fixtures">Fixtures</a>
+        <a href="#leagues">Leagues</a>
+        <a href="#standings">Standings</a>
+        <a href="#teams">Teams</a>
+        <a href="#players">Players</a>
+        <a href="#match centre">Match Centre</a>
+        <a href="#about">About Us</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <h1>THE WORLD OF <span class="gold">FOOTBALL</span></h1>
+    <p>
+        Your global destination for football news,
+        live scores, fixtures and results.
+    </p>
+    <button onclick="document.getElementById('news').scrollIntoView()">
+        EXPLORE FOOTBALL
+    </button>
+</section>
+
+<section class="container">
+
+    <h2 class="section-title">Search CPFootball</h2>
+
+    <input
+        type="text"
+        id="footballSearch"
+        placeholder="Search teams, players or leagues..."
+        onkeyup="searchFootball()"
+        style="width:100%; padding:15px; border-radius:6px;
+        border:1px solid #d6ad42; background:#171717;
+        color:white; font-size:15px;">
+
+</section>
+
+<section class="container" id="news">
+    <h2 class="section-title">Latest Football News</h2>
+
+    <div class="news-grid">
+
+        <div class="card">
+            <img
+src="https://images.unsplash.com/photo-1522778119026-d647f0596c20"
+    style="width:100%;
+height:180px; object-fit:cover;">
+
+    <div class="card-content">
+        <span
+class="category">WORLD FOOTBALL</span>               
+                <h3>Latest Football Headlines</h3>
+                <p>Discover the latest stories and developments
+                from football around the world.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-content">
+                <span class="category">TRANSFER NEWS</span>
+                <h3>Transfer Centre</h3>
+                <p>Follow transfer rumours, confirmed deals
+                and club announcements.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-content">
+                <span class="category">AFRICAN FOOTBALL</span>
+                <h3>Africa's Football News</h3>
+                <p>Stay updated with African clubs,
+                national teams and competitions.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="container" id="scores">
+    <h2 class="section-title">Live Football Scores</h2>
+
+    <p class="tag">DEMO SCORES — NOT LIVE MATCH DATA</p>
+
+    <div class="score-box">
+        <span>Manchester City</span>
+        <span class="score">0 - 0</span>
+        <span>Arsenal</span>
+    </div>
+
+    <div class="score-box">
+        <span>Real Madrid</span>
+        <span class="score">0 - 0</span>
+        <span>Barcelona</span>
+    </div>
+
+    <div class="score-box">
+        <span>Young Africans</span>
+        <span class="score">0 - 0</span>
+        <span>Simba SC</span>
+    </div>
+</section>
+
+<section class="container" id="fixtures">
+    <h2 class="section-title">Upcoming Fixtures</h2>
+
+    <div class="score-box">
+        <span>Liverpool vs Chelsea</span>
+        <span class="tag">Coming soon</span>
+    </div>
+
+    <div class="score-box">
+        <span>PSG vs Marseille</span>
+        <span class="tag">Coming soon</span>
+    </div>
+</section>
+
+<section class="container" id="standings">
+    <h2
+class="section-title">league standings"</h2>
+
+    <table>
+        <tr>
+            <th>Position</th>
+            <th>Club</th>
+            <th>Played</th>
+            <th>Points</th>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>Team A</th>
+            <td>0</td>
+            <td>0</td>
+        </tr>
+
+        <tr>
+            <td>2</td>
+            <td>Team B</td>
+            <td>0</td>
+            <td>0</td>
+        </tr>
+
+        <tr>
+            <td>3</td>
+            <td>Team C</td>
+            <td>0</td>
+            <td>0</td>
+        </tr>
+    </table>
+</section>
+
+<section class="container" id="leagues">
+    <h2 class="section-title">Popular Leagues</h2>
+
+    <table>
+        <tr>
+            <th>Competition</th>
+            <th>Country</th>
+        </tr>
+        <tr>
+            <td>Premier League</td>
+            <td>England</td>
+        </tr>
+        <tr>
+            <td>La Liga</td>
+            <td>Spain</td>
+        </tr>
+        <tr>
+            <td>Serie A</td>
+            <td>Italy</td>
+        </tr>
+        <tr>
+            <td>Bundesliga</td>
+            <td>Germany</td>
+        </tr>
+        <tr>
+            <td>Ligi Kuu</td>
+            <td>Tanzania</td>
+        </tr>
+    </table>
+</section>
+
+<section class="container" id="teams">
+
+    <h2 class="section-title">Popular Football Clubs</h2>
+
+    <div class="news-grid">
+
+        <div class="card">
+            <div class="card-content">
+                <span class="category">SPAIN</span>
+                <h3>Real Madrid</h3>
+                <p>Club profile and team information.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-content">
+                <span class="category">ENGLAND</span>
+                <h3>Manchester City</h3>
+                <p>Club profile and team information.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-content">
+                <span class="category">TANZANIA</span>
+                <h3>Young Africans</h3>
+                <p>Club profile and team information.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-content">
+                <span class="category">TANZANIA</span>
+                <h3>Simba SC</h3>
+                <p>Club profile and team information.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="container" id="players">
+
+    <h2 class="section-title">Star Players</h2>
+
+    <div class="news-grid">
+
+        <div class="card">
+            <div class="card-content">
+                <span class="category">FRANCE</span>
+                <h3>Kylian Mbappé</h3>
+                <p>Forward | Player profile and statistics.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-content">
+                <span class="category">NORWAY</span>
+                <h3>Erling Haaland</h3>
+                <p>Forward | Player profile and statistics.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-content">
+                <span class="category">ARGENTINA</span>
+                <h3>Lionel Messi</h3>
+                <p>Forward | Player profile and statistics.</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-content">
+                <span class="category">PORTUGAL</span>
+                <h3>Cristiano Ronaldo</h3>
+                <p>Forward | Player profile and statistics.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<section class="container" id="matchcentre">
+
+    <h2 class="section-title">Match Centre</h2>
+
+    <div class="score-box">
+        <span>Manchester City</span>
+        <span class="score">2 - 1</span>
+        <span>Arsenal</span>
+    </div>
+
+    <p class="tag">DEMO RESULT — NOT A REAL MATCH UPDATE</p>
+
+    <div class="score-box">
+        <span>Real Madrid</span>
+        <span class="score">0 - 0</span>
+        <span>Barcelona</span>
+    </div>
+
+    <p class="tag">DEMO SCORE — NOT LIVE</p>
+
+</section>
+
+<section class="container" id="about">
+
+    <h2 class="section-title">About CPFootball</h2>
+
+    <div class="card">
+        <div class="card-content">
+            <h3>Bringing Football Closer to the World</h3>
+
+            <p>
+                CPFootball is a global football platform
+                designed to connect football fans with
+                the latest news, match results, fixtures,
+                league standings, player profiles and
+                team information.
+            </p>
+
+            <p style="margin-top:15px;">
+                Our mission is to make football information
+                accessible to fans around the world.
+            </p>
+        </div>
+    </div>
+
+</section>
+
+<section class="container" id="contact">
+
+    <h2 class="section-title">Contact Us</h2>
+
+    <div class="card">
+        <div class="card-content">
+
+            <h3>Get in Touch with CPFootball</h3>
+
+            <p>
+                Have questions, suggestions or feedback?
+                We would love to hear from you.
+            </p>
+
+            <p style="margin-top:15px;">
+                Email: contact@cpfootball.com
+            </p>
+
+        </div>
+    </div>
+
+</section>
+
+<footer>
+    <div class="logo">CP<span class="gold">FOOTBALL</span></div>
+    <p>Bringing Football Closer to the World.</p>
+    <p>© 2026 CPFootball. All Rights Reserved.</p>
+</footer>
+
+<script>
+function searchFootball() {
+
+    let input = document.getElementById("footballSearch")
+    .value.toLowerCase();
+
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(function(card) {
+
+        let content = card.innerText.toLowerCase();
+
+        if (content.includes(input)) {
+            card.style.display = "";
+        } else {
+            card.style.display = "none";
+        }
+
+    });
+
+}
+</script>
+
+<script>
+async function loadCompetitions() {
+    try {
+        const response = await fetch("/api/competitions");
+        const data = await response.json();
+
+        const list = document.getElementById("competition-list");
+
+list.innerHTML = data.competitions.map(competition => `
+    <div class="competition-item">
+        <img src="${competition.emblem}" width="35" alt="">
+        <button onclick="loadStandings(${competition.id})">
+    ${competition.name}
+</button>
+        <small>${competition.area.name}</small>
+    </div>
+`).join("");
+    } catch (error) {
+        console.log("Could not load competitions", error);
+    }
+}
+
+loadCompetitions();async function loadStandings(competitionId) {
+    const response = await fetch("/api/standings/" + competitionId);
+    const data = await response.json();
+
+    const table = data.standings[0].table;
+
+let html = `
+    <h2>${data.competition.name} Standings</h2>
+    <table>
+        <tr>
+            <th>Pos</th>
+            <th>Team</th>
+            <th>Played</th>
+            <th>Won</th>
+            <th>Drawn</th>
+            <th>Lost</th>
+            <th>Points</th>
+        </tr>
+`;
+
+table.forEach(team => {
+    html += `
+        <tr style="${team.position <= 4 ? 'background:#332b12; color:#d4af37;' : ''}">
+            <td>${team.position}</td>
+            <td>
+    <img src="${team.team.crest}" width="25" height="25" alt="">
+    ${team.team.name}
+</td>
+            <td>${team.playedGames}</td>
+            <td>${team.won}</td>
+            <td>${team.draw}</td>
+            <td>${team.lost}</td>
+            <td>${team.points}</td>
+        </tr>
+    `;
+});
+
+html += `</table>`;
+
+document.getElementById("competition-list").innerHTML = html;
+loadMatches(competitionId);
+}
+async function loadMatches(competitionId) {
+    try {
+        const response = await fetch("/api/matches/" + competitionId);
+        const data = await response.json();
+
+        const matchList = document.getElementById("match-list");
+
+        matchList.innerHTML = data.matches.map(match => `
+            <div class="competition-item">
+                <strong>${match.homeTeam.name}</strong>
+                <span>
+                    ${match.score.fullTime.home ?? "-"}
+                    :
+                    ${match.score.fullTime.away ?? "-"}
+                </span>
+                <strong>${match.awayTeam.name}</strong>
+                <small>${match.status}</small>
+            </div>
+        `).join("");
+
+    } catch (error) {
+        document.getElementById("match-list").innerHTML =
+            "Could not load matches.";
+    }
+}
+
+</script>
+
+</body>
+</html>
